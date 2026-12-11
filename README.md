@@ -15,11 +15,24 @@ When an agent makes or edits an Excalidraw drawing, you usually get a file path 
   - `exprev html FILE`: a standalone preview page that links to Obsidian.
   - `exprev svg FILE`: a compact SVG (clean shapes, text and arrows; embedded images become grey boxes).
 - **An agent skill** (`skills/excalidraw-chat-preview/SKILL.md`) that tells Claude Code and Codex when and how to use it.
+- **An Obsidian plugin** that copies a drawing as an image or a link for any chat.
 - **A macOS link helper** (`macos/install-link-handler.sh`) for chat apps that won't open `obsidian://` links.
 
 Reads `.excalidraw` files and `.excalidraw.md` notes from the Obsidian Excalidraw plugin, plain or compressed.
 
-## Install
+## Obsidian plugin
+
+The **Excalidraw Chat Preview** plugin adds commands (and right-click menu items on drawings) to paste a drawing into any AI chat:
+
+- **Copy drawing as image**: renders the drawing with the Excalidraw plugin, embedded images included, and puts it on the clipboard. Paste it into Claude, ChatGPT, Codex or anything else.
+- **Copy link for AI chats**: a Markdown link that opens the drawing in Obsidian.
+- **Copy drawing as image, then link**: both, for a chat that takes an image and a link.
+
+Settings: link type (`obsidian://`, or `ircs://` for the Claude desktop app with the link helper below) and image scale. Needs the [Excalidraw plugin](https://github.com/zsviczian/obsidian-excalidraw-plugin). Desktop only.
+
+To install by hand, copy `main.js` and `manifest.json` from the latest release into `<vault>/.obsidian/plugins/excalidraw-chat-preview/` and enable it under Community plugins.
+
+## Install the agent skill
 
 ```bash
 git clone https://github.com/RemielDev/excalidraw-chat-preview
