@@ -1,0 +1,158 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "exprev example",
+ "elements": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 40,
+   "y": 10,
+   "width": 760,
+   "height": 36,
+   "text": "Drawing \u2192 chat preview \u2192 Obsidian",
+   "fontSize": 30,
+   "textAlign": "center",
+   "strokeColor": "#1e1e1e",
+   "lineHeight": 1.25
+  },
+  {
+   "id": "b1",
+   "type": "rectangle",
+   "x": 40,
+   "y": 90,
+   "width": 200,
+   "height": 90,
+   "strokeColor": "#1971c2",
+   "backgroundColor": "#e7f5ff",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 40,
+   "y": 121.0,
+   "width": 200,
+   "height": 28,
+   "text": "your drawing",
+   "fontSize": 22,
+   "textAlign": "center",
+   "strokeColor": "#1e1e1e",
+   "lineHeight": 1.25
+  },
+  {
+   "id": "b2",
+   "type": "rectangle",
+   "x": 320,
+   "y": 90,
+   "width": 200,
+   "height": 90,
+   "strokeColor": "#2f9e44",
+   "backgroundColor": "#ebfbee",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 320,
+   "y": 121.0,
+   "width": 200,
+   "height": 28,
+   "text": "exprev widget",
+   "fontSize": 22,
+   "textAlign": "center",
+   "strokeColor": "#1e1e1e",
+   "lineHeight": 1.25
+  },
+  {
+   "id": "b3",
+   "type": "rectangle",
+   "x": 600,
+   "y": 90,
+   "width": 200,
+   "height": 90,
+   "strokeColor": "#7048e8",
+   "backgroundColor": "#f3f0ff",
+   "strokeWidth": 2,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "id": "t3",
+   "type": "text",
+   "x": 600,
+   "y": 121.0,
+   "width": 200,
+   "height": 28,
+   "text": "Obsidian",
+   "fontSize": 22,
+   "textAlign": "center",
+   "strokeColor": "#1e1e1e",
+   "lineHeight": 1.25
+  },
+  {
+   "id": "a0",
+   "type": "arrow",
+   "x": 246,
+   "y": 135,
+   "width": 68,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     68,
+     0
+    ]
+   ],
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "x": 526,
+   "y": 135,
+   "width": 68,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     68,
+     0
+    ]
+   ],
+   "strokeColor": "#1e1e1e",
+   "strokeWidth": 2,
+   "endArrowhead": "arrow"
+  },
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 320,
+   "y": 200,
+   "width": 480,
+   "height": 24,
+   "text": "click the card",
+   "fontSize": 18,
+   "textAlign": "center",
+   "strokeColor": "#868e96",
+   "lineHeight": 1.25
+  }
+ ],
+ "appState": {},
+ "files": {}
+}
