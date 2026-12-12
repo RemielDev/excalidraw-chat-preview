@@ -9,6 +9,17 @@ interface Settings {
 
 const DEFAULTS: Settings = { scheme: "obsidian", scale: 1 };
 
+/** The parts of the Excalidraw plugin's automation API this plugin uses. */
+interface ExcalidrawAutomate {
+  reset(): void;
+  createPNG(templatePath: string, scale: number): Promise<Blob>;
+}
+
+/** Obsidian's app object as seen from here: other plugins are not in the public typings. */
+interface AppWithPlugins {
+  plugins?: { plugins?: Record<string, { ea?: ExcalidrawAutomate } | undefined> };
+}
+
 function isDrawing(file: TAbstractFile | null): file is TFile {
   return file instanceof TFile && (file.extension === "excalidraw" || file.path.endsWith(".excalidraw.md"));
 }
@@ -21,7 +32,8 @@ export default class ExcalidrawChatPreview extends Plugin {
   settings: Settings = DEFAULTS;
 
   async onload() {
-    this.settings = Object.assign({}, DEFAULTS, await this.loadData());
+    const saved = (await this.loadData()) as Partial<Settings> | null;
+    this.settings = { ...DEFAULTS, ...(saved ?? {}) };
     this.addSettingTab(new ChatPreviewSettings(this.app, this));
 
     this.addCommand({
@@ -75,8 +87,7 @@ export default class ExcalidrawChatPreview extends Plugin {
   }
 
   async copyImage(file: TFile) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const ea = (this.app as any).plugins?.plugins?.["obsidian-excalidraw-plugin"]?.ea;
+    const ea = (this.app as unknown as AppWithPlugins).plugins?.plugins?.["obsidian-excalidraw-plugin"]?.ea;
     if (!ea) {
       new Notice("Excalidraw Chat Preview needs the Excalidraw plugin enabled.");
       return;
@@ -84,11 +95,11 @@ export default class ExcalidrawChatPreview extends Plugin {
     const notice = new Notice("Rendering drawing…", 0);
     try {
       ea.reset();
-      const blob: Blob = await ea.createPNG(file.path, this.settings.scale);
+      const blob = await ea.createPNG(file.path, this.settings.scale);
       await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
       notice.setMessage("Drawing copied. Paste it into your chat.");
     } catch (e) {
-      notice.setMessage(`Couldn't copy the drawing: ${e instanceof Error ? e.message : e}`);
+      notice.setMessage(`Couldn't copy the drawing: ${e instanceof Error ? e.message : String(e)}`);
     }
     window.setTimeout(() => notice.hide(), 2500);
   }
@@ -127,7 +138,6 @@ class ChatPreviewSettings extends PluginSettingTab {
         s
           .setLimits(0.5, 3, 0.5)
           .setValue(this.plugin.settings.scale)
-          .setDynamicTooltip()
           .onChange(async (v) => {
             this.plugin.settings.scale = v;
             await this.plugin.saveSettings();

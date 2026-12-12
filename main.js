@@ -37,7 +37,8 @@ var ExcalidrawChatPreview = class extends import_obsidian.Plugin {
     this.settings = DEFAULTS;
   }
   async onload() {
-    this.settings = Object.assign({}, DEFAULTS, await this.loadData());
+    const saved = await this.loadData();
+    this.settings = { ...DEFAULTS, ...saved ?? {} };
     this.addSettingTab(new ChatPreviewSettings(this.app, this));
     this.addCommand({
       id: "copy-image",
@@ -96,7 +97,7 @@ var ExcalidrawChatPreview = class extends import_obsidian.Plugin {
       await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
       notice.setMessage("Drawing copied. Paste it into your chat.");
     } catch (e) {
-      notice.setMessage(`Couldn't copy the drawing: ${e instanceof Error ? e.message : e}`);
+      notice.setMessage(`Couldn't copy the drawing: ${e instanceof Error ? e.message : String(e)}`);
     }
     window.setTimeout(() => notice.hide(), 2500);
   }
@@ -121,7 +122,7 @@ var ChatPreviewSettings = class extends import_obsidian.PluginSettingTab {
       })
     );
     new import_obsidian.Setting(containerEl).setName("Image scale").setDesc("Size of copied images. 1 is the drawing's own size.").addSlider(
-      (s) => s.setLimits(0.5, 3, 0.5).setValue(this.plugin.settings.scale).setDynamicTooltip().onChange(async (v) => {
+      (s) => s.setLimits(0.5, 3, 0.5).setValue(this.plugin.settings.scale).onChange(async (v) => {
         this.plugin.settings.scale = v;
         await this.plugin.saveSettings();
       })

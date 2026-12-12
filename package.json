@@ -1,16 +1,21 @@
 {
   "name": "excalidraw-chat-preview",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Obsidian plugin: copy Excalidraw drawings as images or one-click links for AI chats",
   "main": "main.js",
   "scripts": {
-    "build": "tsc -noEmit -skipLibCheck && esbuild src/main.ts --bundle --external:obsidian --format=cjs --target=es2020 --outfile=main.js"
+    "build": "tsc -noEmit -skipLibCheck && esbuild src/main.ts --bundle --external:obsidian --format=cjs --target=es2020 --outfile=main.js",
+    "lint": "eslint ."
   },
   "license": "MIT",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.0.0",
     "esbuild": "^0.24.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-obsidianmd": "^0.6.0",
     "obsidian": "latest",
     "typescript": "^5.6.0",
-    "@types/node": "^22.0.0"
+    "typescript-eslint": "^8.75.0"
   }
 }
