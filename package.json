@@ -1,6 +1,6 @@
 {
   "name": "excalidraw-chat-preview",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Obsidian plugin: copy Excalidraw drawings as images or one-click links for AI chats",
   "main": "main.js",
   "scripts": {

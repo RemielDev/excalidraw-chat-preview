@@ -1,7 +1,7 @@
 {
   "id": "excalidraw-chat-preview",
   "name": "Excalidraw Chat Preview",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minAppVersion": "1.5.0",
   "description": "Copy an Excalidraw drawing as an image or as a one-click link to paste into AI chats like Claude, ChatGPT and Codex.",
   "author": "RemielDev",
